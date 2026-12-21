@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurelia Jewels — Sample Website</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Georgia,serif;background:#160a0e;color:#f5e6c8;overflow-x:hidden}
+.hero{min-height:92svh;display:flex;flex-direction:column;justify-content:center;padding:28px 22px;background:radial-gradient(600px 400px at 50% 20%,#5a1f2e,#160a0e 70%)}
+.tag{letter-spacing:.35em;font-size:11px;color:#d4af37;text-transform:uppercase}
+h1{font-size:clamp(42px,12vw,84px);line-height:.95;font-weight:400;margin:14px 0}
+h1 em{color:#d4af37}.sub{font-family:system-ui;color:#e8d9b8;max-width:34ch;line-height:1.6}
+.cta{margin-top:26px;display:inline-block;background:#d4af37;color:#160a0e;padding:14px 24px;border-radius:999px;font-family:system-ui;font-weight:700;text-decoration:none;width:max-content}
+.sample{font-family:system-ui;font-size:11px;opacity:.6;margin-top:14px}
+section{padding:56px 20px}h2{font-size:32px;font-weight:400}h2 em{color:#d4af37}
+.hint{font-family:system-ui;color:#cbb98d;margin:10px 0 24px;line-height:1.5}
+/* Exploded view */
+.stage{position:relative;height:480px;background:radial-gradient(400px 300px at 50% 45%,#3d1622,#1d0d13);border:1px solid #d4af3744;border-radius:24px;overflow:hidden}
+.layer{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transition:none;will-change:transform,opacity}
+.label{position:absolute;font-family:system-ui;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#f5e6c8;opacity:0;white-space:nowrap}
+.label:before{content:"";display:block;height:1px;background:#d4af37;margin-bottom:5px;width:44px}
+input[type=range]{width:100%;accent-color:#d4af37;margin-top:18px;height:36px}
+/* Image accordion */
+.acc{display:flex;gap:8px;height:420px}
+.panel{flex:1;border-radius:18px;position:relative;overflow:hidden;cursor:pointer;transition:flex .7s cubic-bezier(.22,1,.36,1);border:1px solid #d4af3755;min-width:44px}
+.panel.active{flex:4.2}
+.panel .art{position:absolute;inset:0}
+.panel .name{position:absolute;left:14px;bottom:14px;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.25em;text-transform:uppercase;font-size:13px;text-shadow:0 2px 8px #000}
+.panel.active .name{writing-mode:horizontal-tb;transform:none;font-size:20px}
+.panel .desc{position:absolute;left:14px;bottom:52px;right:14px;font-family:system-ui;font-size:13px;line-height:1.5;opacity:0;transition:.4s;text-shadow:0 2px 8px #000}
+.panel.active .desc{opacity:1}
+.p1 .art{background:radial-gradient(circle at 50% 30%,#ffe9a8,#b8860b 45%,#4a2c00)}
+.p2 .art{background:radial-gradient(circle at 50% 30%,#ffd6e0,#a4133c 50%,#38000f)}
+.p3 .art{background:radial-gradient(circle at 50% 30%,#d8f3dc,#1b7a43 50%,#04240f)}
+.p4 .art{background:radial-gradient(circle at 50% 30%,#e0e7ff,#3b4bb8 50%,#0a0f38)}
+.gem{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(45deg);width:64px;height:64px;border:3px solid #ffffffcc;box-shadow:0 0 40px #fff8}
+footer{padding:40px 20px 60px;text-align:center;font-family:system-ui;color:#cbb98d}
+@media(prefers-reduced-motion:reduce){.panel{transition:none}}
+</style></head><body>
+<header class="hero"><div class="tag">Aurelia Jewels</div><h1>Gold that<br><em>opens up.</em></h1>
+<p class="sub">Scroll down and watch the necklace separate into every layer it was made from.</p>
+<a class="cta" href="#exploded">See it explode ↓</a><div class="sample">Sample website — fictional brand, sample visuals</div></header>
+
+<section id="exploded"><h2>Exploded <em>view</em></h2><p class="hint">Drag the slider — chain, stones and pendant separate with labels, then come back together.</p>
+<div class="stage" id="stage">
+ <svg class="layer" id="l-chain" width="300" height="300" viewBox="0 0 300 300"><path d="M30 20 Q150 260 270 20" fill="none" stroke="#d4af37" stroke-width="5" stroke-dasharray="10 6"/></svg>
+ <svg class="layer" id="l-stones" width="300" height="300" viewBox="0 0 300 300"><g fill="#ff4d6d"><circle cx="80" cy="120" r="10"/><circle cx="110" cy="165" r="12"/><circle cx="190" cy="165" r="12"/><circle cx="220" cy="120" r="10"/></g></svg>
+ <svg class="layer" id="l-pendant" width="300" height="300" viewBox="0 0 300 300"><path d="M150 165 L195 225 L150 285 L105 225Z" fill="#d4af37" stroke="#ffe9a8" stroke-width="3"/><circle cx="150" cy="225" r="20" fill="#a4133c"/></svg>
+ <div class="label" id="lab1" style="left:8%;top:14%">22K gold chain</div>
+ <div class="label" id="lab2" style="right:6%;top:42%">Ruby stones</div>
+ <div class="label" id="lab3" style="left:10%;bottom:10%">Handmade pendant</div>
+</div>
+<input type="range" id="range" min="0" max="100" value="0" aria-label="Explode necklace">
+</section>
+
+<section><h2>Image <em>accordion</em></h2><p class="hint">Tap a collection — it stretches open.</p>
+<div class="acc" id="acc">
+ <div class="panel p1 active"><div class="art"><div class="gem"></div></div><div class="desc">Bridal gold sets, made to order.</div><div class="name">Bridal</div></div>
+ <div class="panel p2"><div class="art"><div class="gem"></div></div><div class="desc">Ruby and polki for festive days.</div><div class="name">Polki</div></div>
+ <div class="panel p3"><div class="art"><div class="gem"></div></div><div class="desc">Emerald pieces, light for daily wear.</div><div class="name">Emerald</div></div>
+ <div class="panel p4"><div class="art"><div class="gem"></div></div><div class="desc">Sapphire rings and studs.</div><div class="name">Sapphire</div></div>
+</div></section>
+
+<footer>Aurelia Jewels — sample site<br>Price on request · WhatsApp enquiry</footer>
+<script>
+const r=document.getElementById('range');
+function set(v){const t=v/100;
+ document.getElementById('l-chain').style.transform=`translate(-50%,calc(-50% - ${t*95}px)) scale(${1+t*.08})`;
+ document.getElementById('l-stones').style.transform=`translate(calc(-50% + ${t*55}px),calc(-50% - ${t*10}px))`;
+ document.getElementById('l-pendant').style.transform=`translate(-50%,calc(-50% + ${t*85}px)) scale(${1+t*.12})`;
+ document.querySelectorAll('.label').forEach(l=>l.style.opacity=Math.max(0,(t-.35)/.65));
+}
+r.addEventListener('input',e=>set(+e.target.value));
+// scroll drives it too, until user drags
+let touched=false;r.addEventListener('pointerdown',()=>touched=true);
+addEventListener('scroll',()=>{if(touched)return;const s=document.getElementById('stage').getBoundingClientRect();
+ const p=Math.min(1,Math.max(0,(innerHeight-s.top)/(innerHeight*.9)));r.value=p*100;set(p*100)},{passive:true});
+document.querySelectorAll('.panel').forEach(p=>p.addEventListener('click',()=>{
+ document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));p.classList.add('active')}));
+set(0);
+</script></body></html>
