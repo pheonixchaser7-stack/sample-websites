@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>QASWA Bhopal — QR Menu Demo</title>
+<meta name="description" content="QASWA The Chicken Company, Bhopal — table QR scan karo, photo menu dekho, WhatsApp par order karo. Sample demo.">
+<style>
+:root{--bg:#14100d;--panel:#1f1915;--panel2:#2a211a;--cream:#fff6ea;--muted:#cbb9a4;--flame:#ff6a00;--flame2:#ffb300;--line:#3a2c20;--green:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--cream);padding-bottom:104px}
+img{display:block;max-width:100%}
+.hero{position:relative;height:62svh;min-height:430px;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 4.2s ease}
+.slide.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,3,.45),rgba(10,6,3,.05) 40%,rgba(20,16,13,.96) 92%)}
+.hero-in{position:absolute;z-index:2;left:20px;right:20px;bottom:26px}
+.badge{display:inline-block;background:var(--flame);color:#fff;font-weight:800;font-size:12px;letter-spacing:.12em;padding:7px 12px;border-radius:999px;text-transform:uppercase}
+h1{font-size:52px;line-height:.98;letter-spacing:.01em;margin-top:12px;font-weight:900}
+h1 span{color:var(--flame2)}
+.tag{margin-top:8px;font-size:17px;color:#ffe9d2;font-weight:600}
+.sub{margin-top:5px;color:var(--muted);font-size:14px}
+.dots{position:absolute;z-index:2;top:18px;right:18px;display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.4)}
+.dots i.on{background:var(--flame2);width:22px}
+main{max-width:640px;margin:0 auto;padding:0 16px}
+.how{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px}
+.how div{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 10px;text-align:center}
+.how b{display:block;font-size:22px}
+.how span{font-size:12.5px;color:var(--muted);line-height:1.35;display:block;margin-top:4px}
+.sec{margin-top:30px}
+.sec h2{font-size:27px;font-weight:900}
+.sec h2 span{color:var(--flame)}
+.sec p.lead{color:var(--muted);margin-top:5px;font-size:14.5px;line-height:1.5}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 2px 8px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.best{scroll-snap-align:start;flex:0 0 78%;background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.best img{height:190px;width:100%;object-fit:cover}
+.best-in{padding:15px 16px 17px}
+.tagchip{display:inline-block;background:rgba(255,106,0,.16);color:var(--flame2);font-size:11.5px;font-weight:800;letter-spacing:.06em;padding:5px 10px;border-radius:999px;text-transform:uppercase}
+.best h3{font-size:20px;margin-top:9px}
+.best p{color:var(--muted);font-size:14px;margin-top:4px;line-height:1.45}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:13px}
+.price{font-size:21px;font-weight:900;color:var(--flame2)}
+.price small{font-size:11px;color:var(--muted);font-weight:600}
+.addbtn{background:var(--flame);color:#fff;border:0;font-weight:800;font-size:14.5px;padding:11px 16px;border-radius:999px;cursor:pointer}
+.addbtn:active{transform:scale(.96)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;background:var(--panel);color:var(--cream);border:1px solid var(--line);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--flame);border-color:var(--flame);color:#fff}
+.item{display:flex;gap:13px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:12px;margin-top:12px;align-items:center}
+.item .ph{width:86px;height:86px;border-radius:15px;object-fit:cover;flex:0 0 auto}
+.info{flex:1;min-width:0}
+.name{font-weight:800;font-size:16.5px;line-height:1.25}
+.desc{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.4}
+.info .price{font-size:17px;margin-top:6px}
+.qty{display:flex;flex-direction:column;align-items:center;gap:5px}
+.qty button{width:34px;height:34px;border-radius:99px;border:1px solid var(--line);background:var(--panel2);color:var(--cream);font-size:18px;font-weight:800;cursor:pointer}
+.qty button:last-child{background:var(--flame);border-color:var(--flame);color:#fff}
+.qty span{font-weight:900;min-width:18px;text-align:center}
+.priceinput{width:92px;background:#0f0b08;color:var(--cream);border:1px solid var(--flame);border-radius:10px;padding:7px 9px;font-size:15px;font-weight:800;margin-top:5px}
+.owner,.qrcard{margin-top:30px;background:linear-gradient(135deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:26px;padding:22px 20px}
+.owner h2,.qrcard h2{font-size:24px;font-weight:900}
+.owner p,.qrcard p{color:var(--muted);line-height:1.6;margin-top:8px;font-size:14.5px}
+.owner b{color:var(--flame2)}
+.btn{display:inline-block;margin-top:15px;background:var(--flame);color:#fff;border:0;font-weight:800;font-size:15px;padding:13px 20px;border-radius:999px;cursor:pointer}
+.qrcard{text-align:center}
+.qrbox{background:#fff;border-radius:22px;padding:16px;width:248px;margin:18px auto 6px}
+.qrbox img{width:100%;height:auto}
+.qrname{font-size:24px;font-weight:900;letter-spacing:.04em;color:#1c130b}
+.qrname span{color:var(--flame)}
+.qrsub{color:var(--muted);font-size:13.5px;margin-top:3px}
+footer{max-width:640px;margin:30px auto 0;padding:0 20px;color:#9a8871;font-size:12.5px;line-height:1.6;text-align:center}
+.cartbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;max-width:616px;margin:0 auto;background:rgba(31,25,21,.96);border:1px solid var(--line);border-radius:22px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.cartbar .total{flex:1;font-size:13px;color:var(--muted)}
+.cartbar .total b{font-size:21px;color:var(--cream)}
+.wa{background:var(--green);color:#062b15;font-weight:900;text-decoration:none;text-align:center;padding:12px 18px;border-radius:16px;font-size:14.5px;line-height:1.25}
+.wa.off{opacity:.45;pointer-events:none}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:112px;transform:translate(-50%,16px);background:#fff;color:#1c130b;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.35s;z-index:6;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:380px){h1{font-size:44px}.item .ph{width:74px;height:74px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div id="heroSlides"></div>
+  <div class="dots" id="heroDots"></div>
+  <div class="hero-in">
+    <span class="badge">The Chicken Company</span>
+    <h1>QAS<span>WA</span></h1>
+    <p class="tag">Good Chicken, Great Mood 🔥</p>
+    <p class="sub">Burger • Pizza • Arabian Flavors — Jahangirabad, Bhopal</p>
+  </div>
+</header>
+
+<main>
+  <section class="how reveal">
+    <div><b>📷</b><span>Table ka QR scan karo</span></div>
+    <div><b>🍔</b><span>Photo menu phone par dekho</span></div>
+    <div><b>💬</b><span>WhatsApp par order bhejo</span></div>
+  </section>
+
+  <section class="sec reveal">
+    <h2>Sabse zyada <span>bikne wale</span></h2>
+    <p class="lead">Customer ke favourite, badi photo ke saath. Add dabao, order seedha WhatsApp par jayega — koi app nahi, koi commission nahi.</p>
+    <div class="rail" id="rail"></div>
+  </section>
+
+  <section class="sec reveal">
+    <h2>Poora <span>menu</span></h2>
+    <p class="lead">Category chuno, item add karo. <span id="priceNote">* wale price demo ke hain — asli price owner khud set karega.</span></p>
+    <div class="tabs" id="tabs"></div>
+    <div id="list"></div>
+  </section>
+
+  <section class="owner reveal">
+    <h2>Owner ke liye — price khud badlo</h2>
+    <p>Neeche wala button dabao aur kisi bhi item ka price badal ke dekho. <b>QR wahi rahega</b>, poster dobara nahi lagana padega. Customer ko naya price turant dikhega.</p>
+    <button class="btn" id="editBtn" type="button">Owner Edit Mode: OFF</button>
+    <p id="editHint" style="display:none">Ab menu mein price badlo — cart total bhi khud badal jayega. Ye demo hai, asli setup mein ye sirf owner ke phone se hoga.</p>
+  </section>
+
+  <section class="qrcard reveal">
+    <h2>Table par ye card lagega</h2>
+    <p>Customer scan karega, yehi menu uske phone par khul jayega. Abhi scan karke khud try karo:</p>
+    <div class="qrbox">
+      <img alt="QASWA QR menu demo code" src="https://api.qrserver.com/v1/create-qr-code/?size=520x520&amp;margin=10&amp;color=1c130b&amp;bgcolor=ffffff&amp;data=https%3A%2F%2Fpheonixchaser7-stack.github.io%2Fsample-websites%2Fqaswa-qr-menu.html">
+      <div class="qrname">QAS<span>WA</span></div>
+      <div class="qrsub">Scan karo • Menu dekho • Order karo</div>
+    </div>
+    <p>Ek baar QR lag gaya toh menu badalna ho ya price, sab phone se — card wahi rahega.</p>
+  </section>
+</main>
+
+<footer>Sample demo hai. Photos representative hain; Chicken Loaded with Cheese (₹220) aur Crusher (₹60) ke price QASWA ke menu poster se liye hain, * wale price demo ke hain — asli setup mein QASWA ka asli menu, photos aur prices honge.</footer>
+
+<div class="toast" id="toast"></div>
+<div class="cartbar">
+  <div class="total"><span id="cartText">Kuch select karo</span><br><b id="cartTotal">₹0</b></div>
+  <a class="wa off" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp par<br>order karo</a>
+</div>
+
+<script>
+var IMG=function(id,w){return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w="+(w||800)+"&q=80";};
+var WA="919183384411";
+var MENU=[
+ {id:"loaded-cheese",name:"Chicken Loaded with Cheese",cat:"Chicken",price:220,real:true,desc:"Cheese se bhari crispy chicken tray — poster wala star item",img:"photo-1562967914-608f82629710",best:true,tag:"Poster star"},
+ {id:"crispy-burger",name:"Crispy Chicken Burger",cat:"Burger-Pizza",price:129,desc:"Crunchy chicken fillet, creamy sauce, soft bun",img:"photo-1568901346375-23c9450c58cd",best:true,tag:"Customer favourite"},
+ {id:"loaded-fries",name:"Chicken Loaded Cheese Fries",cat:"Fries-Snacks",price:179,desc:"Fries upar chicken aur melted cheese ki layer",img:"photo-1573080496219-bb080dd4f877",best:true,tag:"Sabse zyada bikne wala"},
+ {id:"grilled-chicken",name:"Grilled Chicken",cat:"Chicken",price:249,desc:"QASWA ki special dish — smoky, juicy, Arabian masala",img:"photo-1598103442097-8b74394b95c6",best:true,tag:"Our special dish"},
+ {id:"pizza",name:"Chicken Pizza",cat:"Burger-Pizza",price:199,desc:"Cheesy base, chicken topping, fresh bake",img:"photo-1513104890138-7c749659a591"},
+ {id:"sandwich",name:"Chicken Sandwich",cat:"Burger-Pizza",price:99,desc:"Grilled sandwich, chicken filling ke saath",img:"photo-1528735602780-2552fd46c7af"},
+ {id:"twister",name:"Chicken Twister",cat:"Burger-Pizza",price:139,desc:"Wrap mein crispy chicken strips aur sauce",img:"photo-1626700051175-6818013e1d4f"},
+ {id:"wings",name:"Chicken Wings",cat:"Chicken",price:169,desc:"Spicy glaze wale juicy wings",img:"photo-1527477396000-e27163b481c2"},
+ {id:"lollipop",name:"Chicken Lollipops",cat:"Chicken",price:159,desc:"Crispy lollipop, chatpata masala",img:"photo-1569058242253-92a9c755a0ec"},
+ {id:"boneless",name:"Chicken Boneless",cat:"Chicken",price:189,desc:"Bina haddi ke crispy chicken bites",img:"photo-1626082927389-6cd097cdc6ec"},
+ {id:"popcorn",name:"Chicken Popcorn",cat:"Fries-Snacks",price:119,desc:"Chhote crispy popcorn bites, snack ke liye best",img:"photo-1626645738196-c2a7c87a8f58"},
+ {id:"nuggets",name:"Chicken Nuggets",cat:"Fries-Snacks",price:109,desc:"Golden nuggets, dip ke saath",img:"photo-1585325701956-60dd9c8553bc"},
+ {id:"fries",name:"French Fries",cat:"Fries-Snacks",price:79,desc:"Classic crispy fries, namak-masala ke saath",img:"photo-1541592106381-b31e9677c0e5"},
+ {id:"crusher-mango",name:"Mango Crusher",cat:"Drinks",price:60,real:true,desc:"Thanda mango crusher",img:"photo-1556679343-c7306c1976bc"},
+ {id:"crusher-apple",name:"Green Apple Crusher",cat:"Drinks",price:60,real:true,desc:"Tangy green apple crusher",img:"photo-1622480916113-9000ac49b79d"},
+ {id:"crusher-berry",name:"Strawberry Crusher",cat:"Drinks",price:60,real:true,desc:"Sweet strawberry crusher",img:"photo-1571091718767-18b5b1457add"},
+ {id:"crusher-currant",name:"Black Currant Crusher",cat:"Drinks",price:60,real:true,desc:"Black currant ka thanda blast",img:"photo-1553979459-d2229ba7433b"}
+];
+var HERO=["photo-1568901346375-23c9450c58cd","photo-1562967914-608f82629710","photo-1513104890138-7c749659a591","photo-1527477396000-e27163b481c2"];
+var CATS=["All","Burger-Pizza","Chicken","Fries-Snacks","Drinks"];
+var KEY="qaswaDemoPricesV1",prices={},cart={},activeCat="All",editMode=false;
+try{prices=JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){prices={};}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function priceOf(i){var p=prices[i.id];return(typeof p==="number"&&p>=0)?p:i.price;}
+function priceLabel(i){return "₹"+priceOf(i)+(i.real?"":" <small>demo price*</small>");}
+function byId(id){return MENU.filter(function(i){return i.id===id;})[0];}
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");},1800);}
+
+/* Hero slider */
+var heroIdx=0;
+document.getElementById("heroSlides").innerHTML=HERO.map(function(id,i){
+ return '<div class="slide'+(i===0?" on":"")+'"><img src="'+IMG(id,1100)+'" alt="QASWA food photo '+(i+1)+'" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'></div>';
+}).join("");
+document.getElementById("heroDots").innerHTML=HERO.map(function(_,i){return '<i class="'+(i===0?"on":"")+'"></i>';}).join("");
+setInterval(function(){
+ var slides=document.querySelectorAll(".hero .slide"),dots=document.querySelectorAll("#heroDots i");
+ slides[heroIdx].classList.remove("on");dots[heroIdx].classList.remove("on");
+ heroIdx=(heroIdx+1)%HERO.length;
+ slides[heroIdx].classList.add("on");dots[heroIdx].classList.add("on");
+},3600);
+
+/* Bestseller rail */
+function renderRail(){
+ document.getElementById("rail").innerHTML=MENU.filter(function(i){return i.best;}).map(function(i){
+  return '<article class="best"><img src="'+IMG(i.img,900)+'" alt="'+esc(i.name)+'" loading="lazy"><div class="best-in">'
+   +'<span class="tagchip">'+esc(i.tag)+'</span><h3>'+esc(i.name)+'</h3><p>'+esc(i.desc)+'</p>'
+   +'<div class="row"><span class="price">'+priceLabel(i)+'</span><button class="addbtn" type="button" data-add="'+i.id+'">+ Add karo</button></div></div></article>';
+ }).join("");
+}
+var railTimer=setInterval(function(){
+ var rail=document.getElementById("rail");if(!rail||document.hidden)return;
+ var max=rail.scrollWidth-rail.clientWidth;
+ if(rail.scrollLeft>=max-10)rail.scrollTo({left:0,behavior:"smooth"});
+ else rail.scrollBy({left:rail.clientWidth*.82,behavior:"smooth"});
+},4400);
+document.getElementById("rail").addEventListener("pointerdown",function(){clearInterval(railTimer);},{once:true});
+
+function renderTabs(){
+ document.getElementById("tabs").innerHTML=CATS.map(function(c){
+  return '<button type="button" data-cat="'+esc(c)+'"'+(c===activeCat?' class="on"':'')+'>'+esc(c)+'</button>';
+ }).join("");
+}
+function renderList(){
+ var html=MENU.filter(function(i){return activeCat==="All"||i.cat===activeCat;}).map(function(i){
+  var q=cart[i.id]||0;
+  return '<article class="item"><img class="ph" src="'+IMG(i.img,420)+'" alt="'+esc(i.name)+'" loading="lazy">'
+   +'<div class="info"><div class="name">'+esc(i.name)+'</div>'
+   +'<div class="desc">'+esc(i.desc)+'</div>'
+   +(editMode?'<label style="font-size:12px;font-weight:800;color:var(--flame2)">Price ₹ </label><input class="priceinput" type="number" min="0" inputmode="numeric" data-price-for="'+i.id+'" value="'+priceOf(i)+'">'
+             :'<div class="price">'+priceLabel(i)+'</div>')
+   +'</div><div class="qty"><button type="button" data-dec="'+i.id+'" aria-label="Kam karo">−</button><span>'+q+'</span>'
+   +'<button type="button" data-inc="'+i.id+'" aria-label="Badhao">+</button></div></article>';
+ }).join("");
+ document.getElementById("list").innerHTML=html||'<p style="padding:16px 4px">Is category mein kuch nahi hai.</p>';
+}
+function renderCart(){
+ var ids=Object.keys(cart).filter(function(id){return cart[id]>0;});
+ var count=ids.reduce(function(s,id){return s+cart[id];},0);
+ var total=ids.reduce(function(s,id){return s+cart[id]*priceOf(byId(id));},0);
+ document.getElementById("cartText").textContent=count?count+" item select hue":"Kuch select karo";
+ document.getElementById("cartTotal").textContent="₹"+total;
+ var btn=document.getElementById("waBtn");
+ if(count){
+  var lines=ids.map(function(id){var i=byId(id);return "• "+i.name+" x"+cart[id]+" = ₹"+(cart[id]*priceOf(i));});
+  var msg="Namaste QASWA, mujhe order karna hai:\n"+lines.join("\n")+"\nTotal: ₹"+total;
+  btn.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+  btn.classList.remove("off");
+ }else{btn.href="#";btn.classList.add("off");}
+}
+function renderAll(){renderRail();renderTabs();renderList();renderCart();}
+
+document.addEventListener("click",function(e){
+ var add=e.target.closest("[data-add]"),inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]"),tab=e.target.closest("[data-cat]");
+ if(add){cart[add.dataset.add]=(cart[add.dataset.add]||0)+1;renderList();renderCart();toast(byId(add.dataset.add).name+" add ho gaya");}
+ if(inc){cart[inc.dataset.inc]=(cart[inc.dataset.inc]||0)+1;renderList();renderCart();}
+ if(dec){var id=dec.dataset.dec;cart[id]=Math.max(0,(cart[id]||0)-1);renderList();renderCart();}
+ if(tab){activeCat=tab.dataset.cat;renderTabs();renderList();}
+});
+document.addEventListener("input",function(e){
+ var inp=e.target.closest("[data-price-for]");if(!inp)return;
+ var v=parseInt(inp.value,10);if(isNaN(v)||v<0)v=0;
+ prices[inp.dataset.priceFor]=v;
+ try{localStorage.setItem(KEY,JSON.stringify(prices));}catch(err){}
+ renderRail();renderCart();
+});
+document.getElementById("editBtn").addEventListener("click",function(){
+ editMode=!editMode;
+ this.textContent="Owner Edit Mode: "+(editMode?"ON":"OFF");
+ document.getElementById("editHint").style.display=editMode?"block":"none";
+ renderList();
+ if(editMode)document.getElementById("list").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* Scroll reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+
+renderAll();
+</script>
+</body>
+</html>
