@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naqsh Restaurant &amp; Cafe, Lucknow — QR Menu Sample</title>
+<meta name="description" content="Naqsh Restaurant and Cafe Lucknow table QR menu sample">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#14231c;--deep:#0d3b2e;--deep2:#082a20;--cream:#faf3e3;--paper:#fffdf6;--gold:#c9a24b;--gold2:#e8c97a;--muted:#6f7a6e;--line:#eadfc4}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);max-width:560px;margin:0 auto;padding-bottom:122px;overflow-x:hidden}
+img{display:block;max-width:100%}
+.hero{position:relative;min-height:540px;color:#fff;overflow:hidden;border-radius:0 0 34px 34px;background:var(--deep2)}
+.hero .slides{position:absolute;inset:0}
+.hero .slide{position:absolute;inset:0;opacity:0;transform:scale(1.09);transition:opacity 1.1s ease,transform 5.2s ease}
+.hero .slide.on{opacity:1;transform:scale(1)}
+.hero .slide img{width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,26,19,.22),rgba(4,26,19,.05) 34%,rgba(4,26,19,.9) 84%)}
+.hero-in{position:relative;z-index:2;min-height:540px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 20px 24px}
+.badge{align-self:flex-start;background:var(--gold);color:#2c1e04;font-size:11px;font-weight:900;letter-spacing:.13em;padding:7px 12px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:62px;line-height:.95;margin:14px 0 6px;text-shadow:0 4px 28px rgba(0,0,0,.5)}
+h1 em{color:var(--gold2);font-style:italic}
+.sub{font-size:16px;line-height:1.55;max-width:440px;color:#f3ead2}
+.hero-cta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.hero-cta a{text-decoration:none;font-weight:900;border-radius:999px;padding:13px 18px}
+.cta-main{background:#fff;color:var(--deep)}
+.cta-ghost{border:1.5px solid rgba(255,255,255,.8);color:#fff;backdrop-filter:blur(6px)}
+.dots{display:flex;gap:7px;margin-top:18px}
+.dots i{width:26px;height:4px;border-radius:99px;background:rgba(255,255,255,.35);transition:.4s}
+.dots i.on{background:var(--gold2);width:42px}
+.marquee{background:var(--deep2);color:var(--gold2);overflow:hidden;white-space:nowrap;padding:11px 0;font-weight:900;letter-spacing:.09em;font-size:12px}
+.marquee span{display:inline-block;padding-right:28px;animation:slide 20s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.wrap{padding:0 16px}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.sec{margin-top:30px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:12px}
+.sec-head h2{font-family:Georgia,serif;font-size:28px;line-height:1.15}
+.sec-head p{color:var(--muted);font-size:13px;text-align:right;line-height:1.4}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 2px 8px;scrollbar-width:none}
+.rail::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+.best{scroll-snap-align:start;flex:0 0 78%;border-radius:26px;overflow:hidden;position:relative;min-height:300px;color:#fff;box-shadow:0 20px 44px rgba(13,59,46,.28)}
+.best img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.best:hover img{transform:scale(1.06)}
+.best:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 36%,rgba(4,26,19,.92))}
+.best-in{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:18px}
+.best .tag{background:var(--gold);color:#2c1e04;font-size:10px;font-weight:900;letter-spacing:.1em;padding:5px 9px;border-radius:99px}
+.best h3{font-family:Georgia,serif;font-size:29px;margin:9px 0 4px}
+.best p{font-size:14px;color:#f3ead2;line-height:1.45}
+.best .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.best .price{font-size:22px;font-weight:900;color:var(--gold2)}
+.addbtn{border:0;background:#fff;color:var(--deep);font-weight:900;padding:10px 16px;border-radius:999px;cursor:pointer;font-size:14px}
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:14px 0 12px;background:linear-gradient(var(--cream) 82%,transparent);scrollbar-width:none}
+.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--deep);padding:10px 16px;border-radius:999px;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(13,59,46,.08);font-size:14px}
+.tabs button.on{background:var(--deep);color:var(--gold2);border-color:var(--deep)}
+.cat-title{font-family:Georgia,serif;font-size:22px;margin:22px 0 12px;color:var(--deep)}
+.item{display:flex;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:12px;margin-bottom:13px;align-items:center;box-shadow:0 12px 30px rgba(13,59,46,.08)}
+.item .ph{flex:0 0 104px;width:104px;height:104px;border-radius:18px;object-fit:cover}
+.info{flex:1;min-width:0}
+.name{font-weight:900;font-size:17px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;line-height:1.25}
+.desc{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45}
+.price{font-weight:900;color:var(--deep);margin-top:7px;font-size:17px}
+.price small{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.05em}
+.dot{width:15px;height:15px;border:2px solid;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;flex:0 0 auto}
+.dot i{width:7px;height:7px;border-radius:50%;display:block}
+.veg{border-color:#1a7f37}.veg i{background:#1a7f37}
+.nonveg{border-color:#b42318}.nonveg i{background:#b42318}
+.qty{display:flex;flex-direction:column;align-items:center;gap:6px}
+.qty button{width:34px;height:34px;border-radius:50%;border:0;background:#f3e5c3;color:var(--deep);font-size:19px;font-weight:900;cursor:pointer}
+.qty button:last-child{background:var(--deep);color:#fff}
+.qty span{min-width:20px;text-align:center;font-weight:900}
+.qrsec{margin-top:36px;background:linear-gradient(150deg,#082a20,#0d3b2e 55%,#17604a);color:#fff;border-radius:30px;padding:28px 20px;text-align:center;overflow:hidden;position:relative;box-shadow:0 24px 54px rgba(8,42,32,.35)}
+.qrsec:before,.qrsec:after{content:"";position:absolute;border-radius:50%;background:rgba(232,201,122,.16)}
+.qrsec:before{width:220px;height:220px;right:-90px;top:-90px}
+.qrsec:after{width:160px;height:160px;left:-70px;bottom:-80px}
+.qrsec h2{font-family:Georgia,serif;font-size:31px;position:relative;z-index:1}
+.qrsec p{color:#f3ead2;line-height:1.6;margin:9px auto 18px;max-width:390px;position:relative;z-index:1;font-size:15px}
+.qrcard{background:#fff;color:var(--ink);border-radius:26px;padding:18px;width:min(290px,86%);margin:0 auto;position:relative;z-index:1;box-shadow:0 22px 48px rgba(0,0,0,.32);transform:rotate(-1.5deg)}
+.qrcard img{width:100%;aspect-ratio:1;object-fit:contain}
+.qrcard b{display:block;font-family:Georgia,serif;font-size:24px;margin-top:10px}
+.qrcard span{font-size:12px;color:var(--muted);font-weight:800;letter-spacing:.09em}
+.qrnote{font-size:12px!important;margin-bottom:0!important}
+footer{font-size:12px;color:#8b927f;text-align:center;line-height:1.65;padding:26px 24px 4px}
+.cartbar{position:fixed;z-index:50;left:50%;transform:translateX(-50%);bottom:12px;width:min(532px,calc(100% - 24px));background:rgba(8,42,32,.97);color:#fff;border-radius:22px;padding:13px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 44px rgba(0,0,0,.36);backdrop-filter:blur(10px)}
+.cartbar .total{flex:1;font-size:13px;line-height:1.35;color:#f3ead2}
+.cartbar .total b{font-size:21px;color:#fff}
+.cartbar select{border:0;border-radius:12px;padding:11px 8px;font-weight:800;font-size:13px;background:#fff;color:var(--deep)}
+.wa{background:#25d366;color:#06351a;text-decoration:none;font-weight:900;padding:13px 14px;border-radius:15px;flex:1;text-align:center;font-size:13px;line-height:1.3}
+.wa.off{opacity:.45;pointer-events:none}
+@media(max-width:380px){h1{font-size:50px}.item .ph{flex-basis:86px;width:86px;height:86px}.best{flex-basis:86%}.cartbar select{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="slides" id="heroSlides"></div>
+  <div class="hero-in">
+    <span class="badge">SAMPLE QR MENU</span>
+    <h1>Naqsh<br><em>Restaurant &amp; Cafe</em></h1>
+    <p class="sub">Lucknow — table par QR scan karo, poora menu photo ke saath phone par. Item chuno, cart banao, order seedha WhatsApp par.</p>
+    <div class="hero-cta">
+      <a class="cta-main" href="#menu">Menu dekho ↓</a>
+      <a class="cta-ghost" href="#qr">Table QR card</a>
+    </div>
+    <div class="dots" id="heroDots"></div>
+  </div>
+</header>
+<div class="marquee" aria-hidden="true"><span>SCAN • MENU • CART • WHATSAPP ORDER •&nbsp;</span><span>SCAN • MENU • CART • WHATSAPP ORDER •&nbsp;</span></div>
+
+<main class="wrap">
+  <section class="sec reveal">
+    <div class="sec-head"><h2>Chef ke khaas</h2><p>Side mein<br>slide karo →</p></div>
+    <div class="rail" id="rail"></div>
+  </section>
+
+  <section class="sec reveal" id="menu">
+    <div class="sec-head"><h2>Poora menu</h2><p>Sample items<br>demo rates</p></div>
+    <nav class="tabs" id="tabs"></nav>
+    <div id="list"></div>
+  </section>
+
+  <section class="qrsec reveal" id="qr">
+    <h2>Table par aisa QR lagega</h2>
+    <p>Customer camera se scan karega aur seedha isi menu par aayega. Ye QR isi sample menu ko kholta hai — scan karke try karo.</p>
+    <div class="qrcard">
+      <img id="qrImg" alt="Naqsh sample menu QR code" src="https://api.qrserver.com/v1/create-qr-code/?size=440x440&amp;margin=12&amp;color=0d3b2e&amp;bgcolor=ffffff&amp;data=https%3A%2F%2Fpheonixchaser7-stack.github.io%2Fsample-websites%2Fnaqsh-qr-menu.html%3Fv%3D20261231-nq1">
+      <b>Naqsh</b>
+      <span>SCAN KARO • MENU DEKHO • ORDER KARO</span>
+    </div>
+    <p class="qrnote">Asli setup mein QR aapke final menu link ka banega.</p>
+  </section>
+</main>
+
+<footer>Ye sample menu hai. Photos representative hain, items aur rates demo hain — asli setup mein Naqsh ka asli menu, photos aur rates honge.</footer>
+
+<div class="cartbar">
+  <div class="total"><span id="cartText">Kuch select karo</span><br><b id="cartTotal">₹0</b></div>
+  <select id="tableSelect" aria-label="Table number"></select>
+  <a class="wa off" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp par<br>order bhejo</a>
+</div>
+
+<script>
+var WA="919838095197";
+var IMG=function(id,w){return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w="+(w||800)+"&q=80";};
+var HERO=["photo-1414235077428-338989a2e8c0","photo-1563379091339-03b21ab4a4f8","photo-1555939594-58d7cb561ad1","photo-1517248135467-4c7edcad34c4"];
+var MENU=[
+ {id:"galouti",name:"Galouti Kebab",cat:"Kebabs & Starters",veg:false,price:299,desc:"Munh mein ghulne wale Lucknowi kebab, ulte tawa paratha ke saath",img:"photo-1555939594-58d7cb561ad1",best:true,tag:"Lucknow ki shaan"},
+ {id:"tunday",name:"Chicken Tikka Angara",cat:"Kebabs & Starters",veg:false,price:279,desc:"Smoky char, spicy marinade, mint chutney",img:"photo-1599487488170-d11ec9c172f0"},
+ {id:"paneer-tikka",name:"Paneer Tikka Hariyali",cat:"Kebabs & Starters",veg:true,price:249,desc:"Hara masala, charred capsicum-onion",img:"photo-1567188040759-fb8a883dc6d8"},
+ {id:"hara-bhara",name:"Hara Bhara Kebab",cat:"Kebabs & Starters",veg:true,price:199,desc:"Palak-matar kebab, beetroot mayo",img:"photo-1540189549336-e6e99c629fe0"},
+ {id:"chicken-biryani",name:"Dum Chicken Biryani",cat:"Biryani",veg:false,price:299,desc:"Handi dum, mirchi ka salan aur raita ke saath",img:"photo-1563379091339-03b21ab4a4f8",best:true,tag:"Sabse zyada bikne wali"},
+ {id:"mutton-biryani",name:"Mutton Biryani",cat:"Biryani",veg:false,price:399,desc:"Slow-cooked mutton, kesar chawal",img:"photo-1589302168068-964664d93dc0"},
+ {id:"veg-biryani",name:"Subz Biryani",cat:"Biryani",veg:true,price:229,desc:"Mausami sabziyan, dum style, raita",img:"photo-1596797038530-2c107229654b"},
+ {id:"butter-chicken",name:"Butter Chicken",cat:"Main Course",veg:false,price:329,desc:"Creamy tomato makhani, kasuri methi",img:"photo-1603894584373-5ac82b2ae398",best:true,tag:"Customer favourite"},
+ {id:"nihari",name:"Nihari Gosht",cat:"Main Course",veg:false,price:379,desc:"Raat bhar paka gosht, adrak-hari mirch",img:"photo-1546833999-b9f581a1996d"},
+ {id:"dal-naqsh",name:"Dal Naqsh Special",cat:"Main Course",veg:true,price:219,desc:"Kaali dal, makhan tadka",img:"photo-1547592180-85f173990554"},
+ {id:"paneer-butter",name:"Paneer Butter Masala",cat:"Main Course",veg:true,price:269,desc:"Rich makhani gravy, soft paneer",img:"photo-1631452180519-c014fe946bc7"},
+ {id:"sheermal",name:"Sheermal",cat:"Breads",veg:true,price:60,desc:"Kesariya meethi roti, kebab ke saath best",img:"photo-1509440159596-0249088772ff"},
+ {id:"butter-naan",name:"Butter Naan",cat:"Breads",veg:true,price:50,desc:"Tandoor se seedha, makhan laga hua",img:"photo-1565557623262-b51c2513a641"},
+ {id:"kulcha",name:"Aloo Kulcha",cat:"Breads",veg:true,price:80,desc:"Masala aloo bhara kulcha",img:"photo-1589301760014-d929f3979dbc"},
+ {id:"shahi-tukda",name:"Shahi Tukda",cat:"Dessert & Drinks",veg:true,price:149,desc:"Rabri, kesar aur pista",img:"photo-1551024506-0bccd828d307",best:true,tag:"Meetha khaas"},
+ {id:"kulfi",name:"Kesar Kulfi Falooda",cat:"Dessert & Drinks",veg:true,price:169,desc:"Matka kulfi, falooda sev, gulab sharbat",img:"photo-1563805042-7684c019e1cb"},
+ {id:"masala-chai",name:"Kulhad Masala Chai",cat:"Dessert & Drinks",veg:true,price:60,desc:"Adrak-elaichi, kulhad mein",img:"photo-1571934811356-5cc061b6821f"},
+ {id:"cold-coffee",name:"Cold Coffee",cat:"Dessert & Drinks",veg:true,price:149,desc:"Thandi creamy, chocolate drizzle",img:"photo-1572490122747-3968b75cc699"}
+];
+var cart={}, activeCat="Sab";
+var $=function(s){return document.querySelector(s);};
+var money=function(n){return "₹"+n.toLocaleString("en-IN");};
+var byId=function(id){return MENU.filter(function(m){return m.id===id;})[0];};
+
+/* hero slideshow */
+var slidesEl=$("#heroSlides"),dotsEl=$("#heroDots"),cur=0;
+HERO.forEach(function(id,i){
+  var d=document.createElement("div");d.className="slide"+(i===0?" on":"");
+  d.innerHTML='<img alt="" src="'+IMG(id,1000)+'">';slidesEl.appendChild(d);
+  var dot=document.createElement("i");if(i===0)dot.className="on";dotsEl.appendChild(dot);
+});
+setInterval(function(){
+  var s=slidesEl.children,d=dotsEl.children;
+  s[cur].classList.remove("on");d[cur].classList.remove("on");
+  cur=(cur+1)%HERO.length;
+  s[cur].classList.add("on");d[cur].classList.add("on");
+},3800);
+
+/* bestsellers rail */
+$("#rail").innerHTML=MENU.filter(function(m){return m.best;}).map(function(m){
+  return '<article class="best"><img alt="'+m.name+'" src="'+IMG(m.img,900)+'"><div class="best-in">'
+   +'<span class="tag">'+m.tag.toUpperCase()+'</span><h3>'+m.name+'</h3><p>'+m.desc+'</p>'
+   +'<div class="row"><span class="price">'+money(m.price)+'</span>'
+   +'<button class="addbtn" data-add="'+m.id+'">+ Add</button></div></div></article>';
+}).join("");
+
+/* category tabs */
+var cats=["Sab"].concat(MENU.map(function(m){return m.cat;}).filter(function(c,i,a){return a.indexOf(c)===i;}));
+function renderTabs(){
+  $("#tabs").innerHTML=cats.map(function(c){
+    return '<button data-cat="'+c+'" class="'+(c===activeCat?"on":"")+'">'+c+'</button>';
+  }).join("");
+}
+function itemHTML(m){
+  var q=cart[m.id]||0;
+  return '<article class="item"><img class="ph" alt="'+m.name+'" loading="lazy" src="'+IMG(m.img,500)+'">'
+   +'<div class="info"><div class="name"><span class="dot '+(m.veg?"veg":"nonveg")+'"><i></i></span>'+m.name+'</div>'
+   +'<p class="desc">'+m.desc+'</p><div class="price">'+money(m.price)+' <small>DEMO RATE</small></div></div>'
+   +'<div class="qty"><button data-dec="'+m.id+'" aria-label="Kam karo">−</button><span id="q-'+m.id+'">'+q+'</span>'
+   +'<button data-inc="'+m.id+'" aria-label="Badhao">+</button></div></article>';
+}
+function renderList(){
+  var html="",lastCat="";
+  MENU.forEach(function(m){
+    if(activeCat!=="Sab"&&m.cat!==activeCat)return;
+    if(m.cat!==lastCat){html+='<h3 class="cat-title">'+m.cat+'</h3>';lastCat=m.cat;}
+    html+=itemHTML(m);
+  });
+  $("#list").innerHTML=html;
+}
+function cartTotals(){
+  var count=0,total=0;
+  Object.keys(cart).forEach(function(id){count+=cart[id];total+=cart[id]*byId(id).price;});
+  return {count:count,total:total};
+}
+function renderCart(){
+  var t=cartTotals(),btn=$("#waBtn");
+  $("#cartText").textContent=t.count?t.count+" item cart mein":"Kuch select karo";
+  $("#cartTotal").textContent=money(t.total);
+  if(!t.count){btn.classList.add("off");btn.href="#";return;}
+  var table=$("#tableSelect").value;
+  var lines=["Namaste Naqsh, mera order hai (Table "+table+"):"];
+  Object.keys(cart).forEach(function(id){
+    var m=byId(id);lines.push("• "+m.name+" x"+cart[id]+" — "+money(m.price*cart[id]));
+  });
+  lines.push("Total: "+money(t.total));
+  btn.href="https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n"));
+  btn.classList.remove("off");
+}
+function setQty(id,q){
+  if(q<=0)delete cart[id];else cart[id]=q;
+  var el=document.getElementById("q-"+id);if(el)el.textContent=cart[id]||0;
+  renderCart();
+}
+document.addEventListener("click",function(e){
+  var t=e.target;
+  if(t.dataset.add)setQty(t.dataset.add,(cart[t.dataset.add]||0)+1);
+  else if(t.dataset.inc)setQty(t.dataset.inc,(cart[t.dataset.inc]||0)+1);
+  else if(t.dataset.dec)setQty(t.dataset.dec,(cart[t.dataset.dec]||0)-1);
+  else if(t.dataset.cat){activeCat=t.dataset.cat;renderTabs();renderList();}
+});
+var sel=$("#tableSelect");
+for(var i=1;i<=12;i++){var o=document.createElement("option");o.value=i;o.textContent="Table "+i;sel.appendChild(o);}
+sel.addEventListener("change",renderCart);
+renderTabs();renderList();renderCart();
+
+/* scroll reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("in");});},{threshold:.08});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
